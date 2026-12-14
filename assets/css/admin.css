@@ -1,0 +1,22 @@
+/* Tribu – admin screens (component styles come from front.css) */
+.tribu-wrap { max-width: 1400px; }
+.tribu-wrap .tribu-front { margin-top: 8px; }
+.tribu-wrap .tribu-picker select { min-width: 260px; }
+#tribu_courses .tribu-filter, #tribu_members .tribu-filter { width: 100%; max-width: 360px; margin: 8px 0 10px; }
+.tribu-checklist { max-height: 280px; overflow: auto; margin: 0; padding: 10px 12px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; columns: 2 260px; }
+.tribu-checklist li { margin: 0 0 6px; break-inside: avoid; }
+.tribu-add { padding: 12px 14px; margin: 4px 0 14px; background: #f6f7f7; border-radius: 8px; }
+.tribu-add textarea { margin: 6px 0; font-family: Menlo, Consolas, monospace; }
+.tribu-inline { display: block; margin-top: 4px; }
+.tribu-count { margin: 16px 0 4px; }
+.tribu-members .check-column { width: 2.2em; padding-left: 8px; }
+.tribu-members .tribu-bar { max-width: 220px; }
+.tribu-empty { color: #646970; font-style: italic; }
+.tribu-swatch { display: inline-block; width: 22px; height: 22px; border-radius: 6px; vertical-align: middle; border: 1px solid rgba( 0, 0, 0, .1 ); }
+.tribu-color { width: 110px; font-family: Menlo, Consolas, monospace; }
+.tribu-members { table-layout: fixed; width: 100%; }
+.tribu-members td, .tribu-members th { overflow-wrap: anywhere; }
+@media ( max-width: 782px ) {
+	.tribu-members th:nth-child(3), .tribu-members td:nth-child(3) { display: none; }
+	.tribu-checklist { columns: 1; }
+}

@@ -4,7 +4,7 @@ Tags: tutor lms, groups, teams, enrollment, lms
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,16 @@ Tribu is not affiliated with or endorsed by Themeum or Tutor LMS.
 **Developers**
 
 Actions: `tribu_member_added`, `tribu_member_removed`, `tribu_member_enrolled`.
+
+= Tribu Pro =
+
+The optional [Tribu Pro](https://karlaoviedo.com/plugins/) adds:
+
+* Seat limits per group and an invitation link or code, so people join on their own.
+* A deadline per group, with automatic reminder emails 7 days and 1 day before, and a list of late members for the leaders.
+* A weekly progress summary emailed to every group leader.
+
+Everything in the free version keeps working without Pro.
 
 == Installation ==
 
@@ -73,6 +83,14 @@ No. Leaders can only add people who already have an account. Administrators can 
 5. Groups list with members, courses and leaders.
 
 == Changelog ==
+
+= 1.1.1 =
+* Clearer message when a group has no seats left.
+
+= 1.1.0 =
+* New: Tribu Pro is available (seats and invitation links, deadlines with email reminders, weekly summary for group leaders).
+* New: developer hooks `tribu_can_add_member` and `tribu_leader_dashboard_after_report`.
+* Uses the Freemius SDK to manage the optional Pro upgrade. No data is collected unless the site administrator opts in.
 
 = 1.0.0 =
 * First release.

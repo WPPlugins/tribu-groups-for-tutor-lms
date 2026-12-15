@@ -150,6 +150,8 @@ class Tribu_Frontend {
 				return __( 'Nobody was added. Check that each email or username belongs to an existing account and is not already in the group.', 'tribu-groups-for-tutor-lms' );
 			case 'removed':
 				return __( 'Member removed.', 'tribu-groups-for-tutor-lms' );
+			case 'full':
+				return __( 'Nobody was added: the group has no seats left.', 'tribu-groups-for-tutor-lms' );
 		}
 		return '';
 	}
@@ -206,7 +208,8 @@ class Tribu_Frontend {
 		}
 		$text   = isset( $_POST['tribu_people'] ) ? sanitize_textarea_field( wp_unslash( $_POST['tribu_people'] ) ) : '';
 		$result = Tribu_Groups::add_from_text( $group_id, $text, false );
-		self::back( $group_id, $result['added'] ? 'added' : 'none', $result['added'] );
+		$code   = $result['added'] ? 'added' : ( $result['full'] ? 'full' : 'none' );
+		self::back( $group_id, $code, $result['added'] );
 	}
 
 	/**

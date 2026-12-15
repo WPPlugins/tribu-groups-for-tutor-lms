@@ -136,6 +136,10 @@ class Tribu_Admin {
 			/* translators: %s: number of people */
 			$msgs[] = sprintf( _n( '%s person was already in the group.', '%s people were already in the group.', $r['existing'], 'tribu-groups-for-tutor-lms' ), number_format_i18n( $r['existing'] ) );
 		}
+		if ( ! empty( $r['full'] ) ) {
+			/* translators: %s: number of people */
+			$msgs[] = sprintf( _n( '%s person could not join because the group has no seats left.', '%s people could not join because the group has no seats left.', $r['full'], 'tribu-groups-for-tutor-lms' ), number_format_i18n( $r['full'] ) );
+		}
 		if ( ! empty( $data['removed'] ) ) {
 			/* translators: %s: number of members */
 			$msgs[] = sprintf( _n( '%s member removed.', '%s members removed.', $data['removed'], 'tribu-groups-for-tutor-lms' ), number_format_i18n( $data['removed'] ) );

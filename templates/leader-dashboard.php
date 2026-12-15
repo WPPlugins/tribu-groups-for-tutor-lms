@@ -65,6 +65,15 @@ $tribu_user_id = get_current_user_id();
 
 	<?php Tribu_Admin::render_report( $tribu_group_id ); ?>
 
+	<?php
+	/**
+	 * Fires after the progress report in the leader dashboard.
+	 *
+	 * @param int $tribu_group_id Group.
+	 */
+	do_action( 'tribu_leader_dashboard_after_report', $tribu_group_id );
+	?>
+
 	<?php if ( $tribu_settings['leaders_can_add'] || $tribu_settings['leaders_can_remove'] ) : ?>
 		<div class="tribu-manage">
 			<h4><?php esc_html_e( 'Manage members', 'tribu-groups-for-tutor-lms' ); ?></h4>

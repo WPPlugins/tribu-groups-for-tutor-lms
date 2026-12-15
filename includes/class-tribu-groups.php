@@ -243,6 +243,16 @@ class Tribu_Groups {
 	 * @return bool True when the user was newly added.
 	 */
 	public static function add_member( $group_id, $user_id ) {
+		/**
+		 * Filters whether a new member may join a group (for example, when the group has a seat limit).
+		 *
+		 * @param bool $allowed  Allowed.
+		 * @param int  $group_id Group.
+		 * @param int  $user_id  User.
+		 */
+		if ( ! Tribu_DB::is_member( $group_id, $user_id ) && ! apply_filters( 'tribu_can_add_member', true, $group_id, $user_id ) ) {
+			return false;
+		}
 		$added = Tribu_DB::add( $group_id, $user_id );
 		if ( 'publish' === get_post_status( $group_id ) ) {
 			foreach ( self::courses( $group_id ) as $course_id ) {
@@ -307,6 +317,7 @@ class Tribu_Groups {
 		$result = array(
 			'added'     => 0,
 			'existing'  => 0,
+			'full'      => 0,
 			'created'   => 0,
 			'not_found' => array(),
 			'invalid'   => array(),
@@ -337,8 +348,10 @@ class Tribu_Groups {
 			}
 			if ( self::add_member( $group_id, $user->ID ) ) {
 				++$result['added'];
-			} else {
+			} elseif ( Tribu_DB::is_member( $group_id, $user->ID ) ) {
 				++$result['existing'];
+			} else {
+				++$result['full'];
 			}
 		}
 		return $result;
